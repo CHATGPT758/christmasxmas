@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Wonderland Chess Carnival | Dec 1 – Jan 10</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: { 950: '#040d0a', 900: '#081c15', 800: '#0f2d23', 700: '#1b4332' },
+            cranberry: { 500: '#d62828', 600: '#b51d1d', 700: '#8d1414' },
+            gold: { 300: '#fde68a', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+          },
+          fontFamily: {
+            display: ['"Cinzel Decorative"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #05110d;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(214, 40, 40, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(27, 67, 50, 0.35) 0%, transparent 60%);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Snowfall */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.8);
+      user-select: none;
+      animation: snowfall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-10px) translateX(0px) rotate(0deg); opacity: 0.9; }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); opacity: 0.75; }
+      100% { transform: translateY(105vh) translateX(-14px) rotate(360deg); opacity: 0.2; }
+    }
+
+    /* Holiday String Lights */
+    .light-strand {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 12px 10px;
+      border-bottom: 2px solid rgba(251, 191, 36, 0.25);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .bulb {
+      position: relative;
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 6px;
+      animation: bulbGlow 2.2s ease-in-out infinite alternate;
+    }
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 5px;
+      background: #334155;
+      border-radius: 2px 2px 0 0;
+    }
+    .bulb.red {
+      background: #ef4444;
+      box-shadow: 0 0 12px #ef4444, 0 0 20px rgba(239, 68, 68, 0.6);
+    }
+    .bulb.gold {
+      background: #fbbf24;
+      box-shadow: 0 0 12px #fbbf24, 0 0 20px rgba(251, 191, 36, 0.6);
+      animation-delay: 0.5s;
+    }
+    .bulb.green {
+      background: #34d399;
+      box-shadow: 0 0 12px #34d399, 0 0 20px rgba(52, 211, 153, 0.55);
+      animation-delay: 1s;
+    }
+    .bulb.ice {
+      background: #7dd3fc;
+      box-shadow: 0 0 12px #7dd3fc, 0 0 20px rgba(125, 211, 252, 0.55);
+      animation-delay: 1.5s;
+    }
+    @keyframes bulbGlow {
+      0% { opacity: 0.55; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .chess-border {
+      height: 12px;
+      background-image:
+        linear-gradient(45deg, #1b4332 25%, transparent 25%),
+        linear-gradient(-45deg, #1b4332 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1b4332 75%),
+        linear-gradient(-45deg, transparent 75%, #1b4332 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      opacity: 0.7;
+    }
+    .carnival-ticket {
+      position: relative;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #1c1917;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+      border: 1px dashed #78350f;
+    }
+    .diamond-ticket {
+      position: relative;
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #f8fafc;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 12px rgba(56, 189, 248, 0.4);
+      border: 1px dashed #bae6fd;
+    }
+    .glass-card {
+      background: rgba(11, 34, 26, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .gold-glow { text-shadow: 0 0 24px rgba(251, 191, 36, 0.45); }
+    .star-btn {
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .star-btn:hover {
+      transform: scale(1.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <header class="sticky top-0 z-30 bg-pine-950/85 backdrop-blur-md border-b border-gold-500/25">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cranberry-500 to-cranberry-700 border border-gold-400/50 flex items-center justify-center text-xl shadow-lg">♞</div>
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold block">Chess.com Holiday Event</span>
+          <h1 class="font-display text-base sm:text-lg font-bold text-white tracking-wide">Winter Wonderland Carnival</h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Holiday Ensemble & Sleigh Bells Jukebox -->
+        <div class="flex items-center gap-1.5 bg-pine-900 px-2.5 py-1 rounded-xl border border-gold-500/30">
+          <span class="text-xs">🦌🎶</span>
+          <select id="carol-select" onchange="onCarolChange()" class="bg-transparent text-xs font-semibold text-gold-300 focus:outline-none max-w-[175px]">
+            <option value="rudolph" class="bg-pine-950 text-white">Rudolph the Red-Nosed Reindeer</option>
+            <option value="jingle" class="bg-pine-950 text-white">Jingle Bells (Sleigh Mix)</option>
+            <option value="merry" class="bg-pine-950 text-white">We Wish You a Merry Christmas</option>
+            <option value="silent" class="bg-pine-950 text-white">Silent Night (Strings)</option>
+            <option value="deck" class="bg-pine-950 text-white">Deck the Halls</option>
+          </select>
+          <button id="carol-toggle-btn" onclick="toggleCarol()" class="px-2.5 py-1 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold hover:bg-emerald-600/45">
+            ▶ Play
+          </button>
+        </div>
+
+        <div id="sync-badge" class="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-pine-900 border border-emerald-500/30 text-emerald-300">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="sync-text">Connecting...</span>
+        </div>
+
+        <div class="bg-pine-900 p-1 rounded-xl border border-gold-500/30 flex items-center gap-1">
+          <button id="btn-audience-view" onclick="switchView('audience')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cranberry-500 to-cranberry-600 text-white shadow">
+            🎪 Audience View
+          </button>
+          <button id="btn-admin-view" onclick="requestAdminAccess()" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white">
+            <span id="admin-lock-icon">🔒</span> Admin Panel
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 8-Digit Admin PIN Modal -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-sm w-full p-6 border-2 border-gold-400/40">
+      <div class="text-center mb-4">
+        <h3 class="font-display text-xl font-bold text-white">Club Admin Access</h3>
+        <p class="text-xs text-slate-300 mt-1">Enter your 8-digit Admin PIN</p>
+      </div>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+        <input type="password" id="admin-pin-input" maxlength="8" pattern="[0-9]{8}" inputmode="numeric" placeholder="••••••••" required
+          class="w-full text-center tracking-[0.5em] text-xl font-extrabold px-4 py-3 rounded-xl bg-pine-950 border border-gold-500/40 text-gold-300 focus:outline-none" />
+        <p id="pin-error" class="hidden text-xs text-rose-400 text-center font-semibold">Incorrect 8-digit PIN.</p>
+        <div class="flex gap-2">
+          <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-pine-900 text-slate-300 text-sm font-bold">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-pine-950 text-sm font-extrabold">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUDIENCE VIEW -->
+  <main id="audience-view" class="relative z-20 flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-8">
+    <section class="glass-card rounded-3xl p-6 sm:p-10 border-2 border-gold-400/30">
+      <div class="light-strand" aria-hidden="true">
+        <span class="bulb red"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb green"></span>
+        <span class="bulb ice"></span>
+        <span class="bulb red"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb green"></span>
+        <span class="bulb ice"></span>
+        <span class="bulb red"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb green"></span>
+        <span class="bulb ice"></span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cranberry-600/30 border border-cranberry-500/50 text-gold-300 text-xs font-bold uppercase">
+            ❄️ Official Club Holiday Festival • Dec 1 – Jan 10
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-black text-white gold-glow">
+            Checkmate &amp; Cheer <span class="text-gold-400">Carnival</span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Earn <strong class="text-white">Carnival Points</strong> (<strong class="text-gold-400">100 pts = 1 🎟️ Yellow Ticket</strong>, +1 at 500 pts, +3 at 1,000 pts) and
+            <strong class="text-sky-300">60 Cheers Given = 1 💎 Diamond Ticket</strong> (max <strong class="text-sky-300">2 💎 / week</strong> per username)!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+          <div class="bg-pine-950/80 border border-gold-500/25 rounded-2xl p-4 text-center">
+            <div id="stat-players" class="text-2xl font-extrabold text-white">0</div>
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Contenders</div>
+          </div>
+          <div class="bg-pine-950/80 border border-gold-500/25 rounded-2xl p-4 text-center">
+            <div id="stat-total-points" class="text-2xl font-extrabold text-gold-400">0</div>
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Total Points</div>
+          </div>
+          <div class="bg-pine-950/80 border border-gold-500/25 rounded-2xl p-4 text-center">
+            <div id="stat-total-tickets" class="text-2xl font-extrabold text-emerald-400">0</div>
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">🎟️ Yellow Left</div>
+          </div>
+          <div class="bg-pine-950/80 border border-sky-400/25 rounded-2xl p-4 text-center">
+            <div id="stat-total-diamonds" class="text-2xl font-extrabold text-sky-300">0</div>
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">💎 Diamond Left</div>
+          </div>
+          <div class="bg-pine-950/80 border border-gold-500/25 rounded-2xl p-4 text-center col-span-2 sm:col-span-4 lg:col-span-2">
+            <div id="stat-used-tickets" class="text-xl font-extrabold text-rose-300">0 🎟️ / 0 💎</div>
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Tickets Used</div>
+          </div>
+        </div>
+      </div>
+      <div class="chess-border rounded-full mt-7"></div>
+    </section>
+
+    <section class="glass-card rounded-3xl overflow-hidden">
+      <div class="p-6 border-b border-gold-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">🏆 Live Carnival Standings</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Sorted automatically by Points • 60 Cheers = 1 💎 (max 2 💎/week) • Auto-refreshes every 10s</p>
+        </div>
+        <input type="text" id="audience-search" oninput="renderAll()" placeholder="Search @username..."
+          class="w-full sm:w-64 px-4 py-2 rounded-xl bg-pine-950/90 border border-gold-500/30 text-sm text-white focus:outline-none" />
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-pine-950/80 text-gold-300 text-xs uppercase tracking-wider border-b border-gold-500/20">
+              <th class="py-3.5 px-4">Rank</th>
+              <th class="py-3.5 px-4">PFP &amp; Member</th>
+              <th class="py-3.5 px-4">Title / Piece</th>
+              <th class="py-3.5 px-4 text-center">Cheers</th>
+              <th class="py-3.5 px-4 text-right">Points</th>
+              <th class="py-3.5 px-4 text-right">Tickets</th>
+            </tr>
+          </thead>
+          <tbody id="audience-leaderboard-body" class="divide-y divide-gold-500/10 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Piece Tier Criteria -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 border border-gold-400/30">
+      <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1">♟️ Holiday Piece Ranks &amp; Criteria</h3>
+      <p class="text-xs text-slate-400 mb-5">Piece badges represent point milestones earned during the carnival (you can also pick any piece when adding a member in Admin Panel).</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+        <div class="bg-pine-950/75 border border-gold-400/35 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <strong class="text-gold-300">♔ Holiday King</strong>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300">1,000+ pts</span>
+          </div>
+          <p class="text-xs text-slate-300">Top-tier carnival ruler; unlocks the +3 milestone bonus ticket tier.</p>
+        </div>
+        <div class="bg-pine-950/75 border border-gold-500/20 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <strong class="text-white">♕ Winter Queen</strong>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-pine-800 text-gold-200">700 – 999 pts</span>
+          </div>
+          <p class="text-xs text-slate-300">High-scoring holiday contender dominating club matches and puzzles.</p>
+        </div>
+        <div class="bg-pine-950/75 border border-gold-500/20 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <strong class="text-white">♖ Reindeer Rook</strong>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-pine-800 text-emerald-300">500 – 699 pts</span>
+          </div>
+          <p class="text-xs text-slate-300">Steady powerhouse who hit the 500-point mark and +1 bonus ticket.</p>
+        </div>
+        <div class="bg-pine-950/75 border border-gold-500/20 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <strong class="text-white">♗ Blizzard Bishop</strong>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-pine-800 text-sky-300">300 – 499 pts</span>
+          </div>
+          <p class="text-xs text-slate-300">Sharp tactical regular racking up steady holiday event points.</p>
+        </div>
+        <div class="bg-pine-950/75 border border-gold-500/20 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <strong class="text-white">♘ Sleigh Knight</strong>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-pine-800 text-amber-300">100 – 299 pts</span>
+          </div>
+          <p class="text-xs text-slate-300">Active carnival participant who has earned at least 1 ticket.</p>
+        </div>
+        <div class="bg-pine-950/75 border border-gold-500/20 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <strong class="text-white">♙ Elf Pawn</strong>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-pine-800 text-slate-300">0 – 99 pts</span>
+          </div>
+          <p class="text-xs text-slate-300">Starting holiday recruit building toward their first 100-point ticket.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inflated Ticket Redemption Shop (Yellow / Diamond Slash Pricing) -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 border border-gold-400/30">
+      <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1">🎁 Inflated Carnival Gift Shop</h3>
+      <p class="text-xs text-slate-400 mb-5">Pay with <strong class="text-gold-300">🎟️ Yellow Tickets</strong> OR <strong class="text-sky-300">💎 Blue Diamond Tickets</strong> (60 Cheers = 1 💎, max 2 💎/week per user).</p>
+      <div id="rewards-shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm"></div>
+    </section>
+
+    <!-- 5-Star Carnival Feedback Poll -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 border border-gold-400/30">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-md">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">⭐ Rate the Carnival</h3>
+          <p class="text-xs sm:text-sm text-slate-300">How much are you enjoying the Winter Wonderland Chess Carnival? Tap a star below to cast or update your vote!</p>
+
+          <div class="flex items-center gap-2 pt-1" id="star-buttons">
+            <button type="button" onclick="submitStarRating(1)" onmouseenter="previewStars(1)" onmouseleave="resetStarPreview()" class="star-btn text-3xl text-slate-600" data-star="1" aria-label="1 Star">★</button>
+            <button type="button" onclick="submitStarRating(2)" onmouseenter="previewStars(2)" onmouseleave="resetStarPreview()" class="star-btn text-3xl text-slate-600" data-star="2" aria-label="2 Stars">★</button>
+            <button type="button" onclick="submitStarRating(3)" onmouseenter="previewStars(3)" onmouseleave="resetStarPreview()" class="star-btn text-3xl text-slate-600" data-star="3" aria-label="3 Stars">★</button>
+            <button type="button" onclick="submitStarRating(4)" onmouseenter="previewStars(4)" onmouseleave="resetStarPreview()" class="star-btn text-3xl text-slate-600" data-star="4" aria-label="4 Stars">★</button>
+            <button type="button" onclick="submitStarRating(5)" onmouseenter="previewStars(5)" onmouseleave="resetStarPreview()" class="star-btn text-3xl text-slate-600" data-star="5" aria-label="5 Stars">★</button>
+          </div>
+
+          <p id="user-vote-status" class="text-xs text-gold-300 font-semibold">Tap a star (1–5) to vote</p>
+        </div>
+
+        <div class="flex-1 bg-pine-950/75 border border-gold-500/20 rounded-2xl p-5 space-y-3">
+          <div class="flex items-baseline justify-between border-b border-gold-500/15 pb-3">
+            <div>
+              <span id="rating-average" class="text-3xl font-extrabold text-gold-400">0.0</span>
+              <span class="text-xs text-slate-400 font-semibold"> / 5.0 average</span>
+            </div>
+            <span id="rating-total-votes" class="text-xs font-bold px-3 py-1 rounded-full bg-pine-900 border border-gold-500/30 text-emerald-300">0 people voted</span>
+          </div>
+
+          <div id="rating-breakdown-bars" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN VIEW -->
+  <main id="admin-view" class="hidden relative z-20 flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+    <section class="glass-card rounded-3xl p-6 border-2 border-cranberry-500/40 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-white">🛠️ Admin Control Center</h2>
+        <p class="text-xs text-slate-300">Changes sync directly to JSONBin cloud storage for all members.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="copyForumSummary()" class="px-4 py-2 rounded-xl bg-pine-800 border border-gold-400/40 text-gold-300 text-xs font-bold">📋 Copy Forum Text</button>
+        <button onclick="resetWeeklyDiamondCaps()" class="px-4 py-2 rounded-xl bg-pine-800 border border-sky-400/40 text-sky-200 text-xs font-bold">💎 Reset Weekly Caps</button>
+        <button onclick="resetFeedbackVotes()" class="px-4 py-2 rounded-xl bg-pine-800 border border-amber-400/40 text-amber-200 text-xs font-bold">⭐ Reset Star Votes</button>
+        <button onclick="lockAdminPanel()" class="px-4 py-2 rounded-xl bg-cranberry-600/30 border border-cranberry-500/50 text-rose-200 text-xs font-bold">🔒 Lock</button>
+      </div>
+    </section>
+
+    <!-- Record Who Bought a Reward -->
+    <section class="glass-card rounded-3xl p-6 border border-gold-400/30 space-y-4">
+      <div>
+        <h3 class="font-bold text-white text-base">🎁 Mention Who Bought a Reward</h3>
+        <p class="text-xs text-slate-400">Choose whether the buyer paid in 🎟️ Yellow Tickets or 💎 Diamond Tickets—their balance updates automatically.</p>
+      </div>
+      <form onsubmit="recordRewardPurchase(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <select id="claim-reward-select" class="px-3.5 py-2.5 rounded-xl bg-pine-950 border border-gold-500/30 text-sm text-white"></select>
+        <select id="claim-currency-select" class="px-3.5 py-2.5 rounded-xl bg-pine-950 border border-gold-500/30 text-sm text-white">
+          <option value="yellow">🎟️ Yellow Ticket</option>
+          <option value="diamond">💎 Diamond Ticket</option>
+        </select>
+        <select id="claim-member-select" onchange="syncBuyerInputFromSelect()" class="px-3.5 py-2.5 rounded-xl bg-pine-950 border border-gold-500/30 text-sm text-white"></select>
+        <input type="text" id="claim-buyer-input" required placeholder="@BuyerUsername" class="px-3.5 py-2.5 rounded-xl bg-pine-950 border border-gold-500/30 text-sm text-white" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cranberry-500 to-cranberry-600 text-white font-extrabold text-sm">🎟️ Record Buyer</button>
+      </form>
+
+      <div id="admin-claims-list" class="space-y-2 pt-2"></div>
+    </section>
+
+    <!-- Add Club Member (with PFP & Cheers) -->
+    <section class="glass-card rounded-3xl p-6">
+      <h3 class="font-bold text-white text-base mb-4">➕ Add Club Member</h3>
+      <form onsubmit="addMember(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <input type="text" id="new-username" required placeholder="@ChessUsername" class="px-3.5 py-2.5 rounded-xl bg-pine-950 border border-gold-500/30 text-sm text-white" />
+        <input type="url" id="new-pfp" placeholder="PFP Image URL (optional)" class="px-3.5 py-2.5 rounded-xl bg-pine-950 border border-gold-500/30 text-sm text-white" />
+        <select id="new-piece" class="px-3.5 py-2.5 rounded-xl bg-pine-950 border border-gold-500/30 text-sm text-white">
+          <option value="♔ Holiday King">♔ Holiday King (1,000+ pts)</option>
+          <option value="♕ Winter Queen">♕ Winter Queen (700–999 pts)</option>
+          <option value="♖ Reindeer Rook">♖ Reindeer Rook (500–699 pts)</option>
+          <option value="♗ Blizzard Bishop">♗ Blizzard Bishop (300–499 pts)</option>
+          <option value="♘ Sleigh Knight" selected>♘ Sleigh Knight (100–299 pts)</option>
+          <option value="♙ Elf Pawn">♙ Elf Pawn (0–99 pts)</option>
+        </select>
+        <input type="number" id="new-points" min="0" step="10" value="100" placeholder="Points" class="px-3.5 py-2.5 rounded-xl bg-pine-950 border border-gold-500/30 text-sm text-white" />
+        <input type="number" id="new-cheers" min="0" step="10" value="0" placeholder="Cheers Given" class="px-3.5 py-2.5 rounded-xl bg-pine-950 border border-gold-500/30 text-sm text-white" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-pine-950 font-extrabold text-sm">+ Add Member</button>
+      </form>
+    </section>
+
+    <section class="glass-card rounded-3xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-pine-950/90 text-gold-300 text-xs uppercase border-b border-gold-500/20">
+              <th class="py-3.5 px-4">Member &amp; PFP</th>
+              <th class="py-3.5 px-4">Desired Points &amp; Rank</th>
+              <th class="py-3.5 px-4">Cheers (60 = 1 💎, max 2/wk)</th>
+              <th class="py-3.5 px-4">Tickets (🎟️ / 💎)</th>
+              <th class="py-3.5 px-4 text-right">Remove</th>
+            </tr>
+          </thead>
+          <tbody id="admin-leaderboard-body" class="divide-y divide-gold-500/10 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-pine-900 border border-gold-400 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold"></div>
+
+  <script>
+    const ADMIN_PIN = "20261225";
+
+    const JSONBIN_BIN_ID = "6b02fce9ffd5d16053d5c3d3";
+    const JSONBIN_API_KEY = "$2a$10$Cn5C/kdsluyLFF.H7DWLfOhq8SmOkXLa59egP0O9g8JCJQib1KCu.";
+
+    // Inflated Gift Shop: Yellow Tickets / Blue Diamond Tickets
+    const REWARDS = [
+      { id: "cheers", name: "Profile Cheers Pack", desc: "25x Cheers on profile", yellowCost: 12, diamondCost: 2 },
+      { id: "badges", name: "Game Badges Bundle", desc: "Brilliant & GG awards", yellowCost: 20, diamondCost: 3 },
+      { id: "bio", name: "Custom Bio Badge", desc: "Holiday graphic for bio", yellowCost: 35, diamondCost: 5 },
+      { id: "arena", name: "Custom Arena Host", desc: "Name & pick club tourney", yellowCost: 50, diamondCost: 7 },
+      { id: "coord", name: "Coordinator Role", desc: "Club Coordinator promotion", yellowCost: 75, diamondCost: 10 },
+      { id: "admin", name: "Super Admin Role", desc: "Admin promotion + shoutout", yellowCost: 120, diamondCost: 16 }
+    ];
+
+    const DEFAULT_MEMBERS = [
+      { id: 1, username: '@1_2-ChessGoat', pfp: '', piece: '♔ Holiday King', points: 620, cheersGiven: 120, spentTickets: 2, spentDiamonds: 0 },
+      { id: 2, username: '@Chesser_13579o', pfp: '', piece: '♕ Winter Queen', points: 510, cheersGiven: 60, spentTickets: 1, spentDiamonds: 0 },
+      { id: 3, username: '@Duo-Owl', pfp: '', piece: '♗ Blizzard Bishop', points: 430, cheersGiven: 0, spentTickets: 0, spentDiamonds: 0 },
+      { id: 4, username: '@ShaunSymon', pfp: '', piece: '♘ Sleigh Knight', points: 320, cheersGiven: 180, spentTickets: 1, spentDiamonds: 1 }
+    ];
+
+    const DEFAULT_RATINGS = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
+
+    let members = [];
+    let rewardClaims = [];
+    let feedbackRatings = { ...DEFAULT_RATINGS };
+    let isAdminUnlocked = false;
+    const isConfigured = !JSONBIN_BIN_ID.startsWith("PASTE_") && !JSONBIN_API_KEY.startsWith("PASTE_");
+
+    function renderAvatarHtml(m, sizeClass = "w-9 h-9") {
+      const cleanName = (m.username || "@").replace(/^@/, "");
+      const initial = (cleanName[0] || "♞").toUpperCase();
+      if (m.pfp && m.pfp.trim()) {
+        return `<img src="${m.pfp.trim()}" alt="${m.username}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="${sizeClass} rounded-full object-cover border border-gold-400/50 shrink-0" />
+          <div style="display:none" class="${sizeClass} rounded-full bg-gradient-to-br from-cranberry-500 to-pine-800 border border-gold-400/50 items-center justify-center text-xs font-extrabold text-gold-300 shrink-0">${initial}</div>`;
+      }
+      return `<div class="${sizeClass} rounded-full bg-gradient-to-br from-cranberry-500 to-pine-800 border border-gold-400/50 flex items-center justify-center text-xs font-extrabold text-gold-300 shrink-0">${initial}</div>`;
+    }
+
+    /* ---------------- HOLIDAY ENSEMBLE + SLEIGH BELLS JUKEBOX ---------------- */
+    const CAROLS = {
+      rudolph: {
+        tempo: 255,
+        notes: [
+          [392.00, 130.81, 0.5, true], [440.00, 0, 1, false], [392.00, 196.00, 0.5, true], [329.63, 0, 1, false],
+          [523.25, 130.81, 1, true], [440.00, 0, 1, false], [392.00, 196.00, 2, true],
+          [392.00, 130.81, 0.5, true], [440.00, 0, 0.5, false], [392.00, 196.00, 0.5, true], [440.00, 0, 0.5, false],
+          [392.00, 130.81, 1, true], [523.25, 0, 1, false], [493.88, 196.00, 2, true],
+          [349.23, 146.83, 0.5, true], [392.00, 0, 1, false], [349.23, 196.00, 0.5, true], [293.66, 0, 1, false],
+          [493.88, 146.83, 1, true], [440.00, 0, 1, false], [392.00, 196.00, 2, true],
+          [392.00, 130.81, 0.5, true], [440.00, 0, 0.5, false], [392.00, 196.00, 0.5, true], [440.00, 0, 0.5, false],
+          [392.00, 130.81, 1, true], [440.00, 0, 1, false], [329.63, 130.81, 2.5, true]
+        ]
+      },
+      jingle: {
+        tempo: 235,
+        notes: [
+          [659.25, 130.81, 1, true], [659.25, 196.00, 1, false], [659.25, 130.81, 2, true],
+          [659.25, 130.81, 1, true], [659.25, 196.00, 1, false], [659.25, 130.81, 2, true],
+          [659.25, 130.81, 1, true], [783.99, 196.00, 1, false], [523.25, 130.81, 1.5, true], [587.33, 0, 0.5, false], [659.25, 130.81, 3.5, true],
+          [698.46, 174.61, 1, true], [698.46, 0, 1, false], [698.46, 174.61, 1.5, true], [698.46, 0, 0.5, false],
+          [698.46, 130.81, 1, true], [659.25, 0, 1, false], [659.25, 196.00, 1, true], [659.25, 0, 0.5, false], [659.25, 0, 0.5, false],
+          [659.25, 146.83, 1, true], [587.33, 0, 1, false], [587.33, 196.00, 1, true], [659.25, 0, 1, false], [587.33, 196.00, 2, true], [783.99, 196.00, 2, true]
+        ]
+      },
+      merry: {
+        tempo: 265,
+        notes: [
+          [392.00, 130.81, 1, true], [523.25, 130.81, 1, true], [523.25, 0, 0.5, false], [587.33, 0, 0.5, false], [523.25, 196.00, 0.5, true], [493.88, 0, 0.5, false], [440.00, 174.61, 1, true], [440.00, 0, 1, false],
+          [440.00, 174.61, 1, true], [587.33, 146.83, 1, true], [587.33, 0, 0.5, false], [659.25, 0, 0.5, false], [587.33, 196.00, 0.5, true], [523.25, 0, 0.5, false], [493.88, 196.00, 1, true], [392.00, 0, 1, false],
+          [392.00, 130.81, 1, true], [659.25, 130.81, 1, true], [659.25, 0, 0.5, false], [698.46, 0, 0.5, false], [659.25, 174.61, 0.5, true], [587.33, 0, 0.5, false], [523.25, 174.61, 1, true], [440.00, 0, 1, false],
+          [392.00, 196.00, 0.5, true], [392.00, 0, 0.5, false], [440.00, 174.61, 1, true], [587.33, 196.00, 1, true], [493.88, 196.00, 1, true], [523.25, 130.81, 2.5, true]
+        ]
+      },
+      silent: {
+        tempo: 340,
+        notes: [
+          [392.00, 130.81, 1.5, false], [440.00, 0, 0.5, false], [392.00, 196.00, 1, false], [329.63, 130.81, 3, true],
+          [392.00, 130.81, 1.5, false], [440.00, 0, 0.5, false], [392.00, 196.00, 1, false], [329.63, 130.81, 3, true],
+          [587.33, 196.00, 2, false], [587.33, 0, 1, false], [493.88, 196.00, 3, true],
+          [523.25, 130.81, 2, false], [523.25, 0, 1, false], [392.00, 130.81, 3, true],
+          [440.00, 174.61, 2, false], [440.00, 0, 1, false], [523.25, 174.61, 1.5, false], [493.88, 0, 0.5, false], [440.00, 174.61, 1, false],
+          [392.00, 130.81, 1.5, false], [440.00, 0, 0.5, false], [392.00, 196.00, 1, false], [329.63, 130.81, 3, true]
+        ]
+      },
+      deck: {
+        tempo: 245,
+        notes: [
+          [783.99, 130.81, 1.5, true], [698.46, 0, 0.5, false], [659.25, 196.00, 1, true], [587.33, 0, 1, false],
+          [523.25, 130.81, 1, true], [587.33, 0, 1, false], [659.25, 196.00, 1, true], [523.25, 0, 1, false],
+          [587.33, 174.61, 0.5, true], [659.25, 0, 0.5, false], [698.46, 174.61, 0.5, true], [587.33, 0, 0.5, false],
+          [659.25, 130.81, 1.5, true], [587.33, 0, 0.5, false], [523.25, 196.00, 1, true], [493.88, 196.00, 1, false], [523.25, 130.81, 2.5, true]
+        ]
+      }
+    };
+
+    let audioCtx = null;
+    let isCarolPlaying = false;
+    let carolTimer = null;
+    let carolStep = 0;
+
+    function triggerSleighBell(now) {
+      const freqs = [2850, 3620, 4480, 5340];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now + idx * 0.012);
+        g.gain.setValueAtTime(0.001, now + idx * 0.012);
+        g.gain.exponentialRampToValueAtTime(0.022, now + idx * 0.012 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0004, now + idx * 0.012 + 0.16);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now + idx * 0.012);
+        osc.stop(now + idx * 0.012 + 0.18);
+      });
+    }
+
+    function playEnsembleNote(melodyFreq, bassFreq, durationSec, withSleigh) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1900, now);
+      filter.connect(audioCtx.destination);
+
+      const lead1 = audioCtx.createOscillator();
+      const lead2 = audioCtx.createOscillator();
+      const leadGain = audioCtx.createGain();
+
+      lead1.type = "sine";
+      lead2.type = "triangle";
+      lead1.frequency.setValueAtTime(melodyFreq, now);
+      lead2.frequency.setValueAtTime(melodyFreq * 1.003, now);
+
+      leadGain.gain.setValueAtTime(0.001, now);
+      leadGain.gain.exponentialRampToValueAtTime(0.11, now + 0.035);
+      leadGain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+      lead1.connect(leadGain);
+      lead2.connect(leadGain);
+      leadGain.connect(filter);
+
+      lead1.start(now);
+      lead2.start(now);
+      lead1.stop(now + durationSec + 0.03);
+      lead2.stop(now + durationSec + 0.03);
+
+      if (bassFreq > 0) {
+        const bassOsc = audioCtx.createOscillator();
+        const bassGain = audioCtx.createGain();
+        bassOsc.type = "sine";
+        bassOsc.frequency.setValueAtTime(bassFreq, now);
+        bassGain.gain.setValueAtTime(0.001, now);
+        bassGain.gain.exponentialRampToValueAtTime(0.09, now + 0.05);
+        bassGain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(durationSec, 0.45));
+        bassOsc.connect(bassGain);
+        bassGain.connect(audioCtx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + Math.max(durationSec, 0.45) + 0.03);
+      }
+
+      if (withSleigh) {
+        triggerSleighBell(now);
+      }
+    }
+
+    function scheduleNextCarolNote() {
+      if (!isCarolPlaying) return;
+      const selected = document.getElementById("carol-select").value;
+      const track = CAROLS[selected] || CAROLS.rudolph;
+      const [melodyFreq, bassFreq, beats, withSleigh] = track.notes[carolStep % track.notes.length];
+      const ms = beats * track.tempo;
+      playEnsembleNote(melodyFreq, bassFreq, (ms / 1000) * 0.95, withSleigh);
+      carolStep++;
+      carolTimer = setTimeout(scheduleNextCarolNote, ms);
+    }
+
+    function toggleCarol() {
+      const btn = document.getElementById("carol-toggle-btn");
+      if (isCarolPlaying) {
+        isCarolPlaying = false;
+        clearTimeout(carolTimer);
+        btn.textContent = "▶ Play";
+      } else {
+        isCarolPlaying = true;
+        carolStep = 0;
+        btn.textContent = "⏹ Stop";
+        scheduleNextCarolNote();
+      }
+    }
+
+    function onCarolChange() {
+      if (isCarolPlaying) {
+        clearTimeout(carolTimer);
+        carolStep = 0;
+        scheduleNextCarolNote();
+      }
+    }
+
+    /* ---------------- SNOWFALL ---------------- */
+    function createSnowflakes() {
+      const container = document.getElementById("snow-container");
+      const flakes = ["❄", "❅", "❆", "•"];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement("span");
+        el.className = "snowflake";
+        el.textContent = flakes[i % flakes.length];
+        el.style.left = `${(i * 3.7) % 100}%`;
+        el.style.fontSize = `${10 + (i % 4) * 4}px`;
+        el.style.animationDuration = `${7 + (i % 6) * 2}s`;
+        el.style.animationDelay = `${(i % 7) * -1.3}s`;
+        container.appendChild(el);
+      }
+    }
+    createSnowflakes();
+
+    function populateRewardSelect() {
+      const sel = document.getElementById("claim-reward-select");
+      if (!sel) return;
+      sel.innerHTML = REWARDS.map(r => `<option value="${r.id}">${r.name} (🎟️ ${r.yellowCost} / 💎 ${r.diamondCost})</option>`).join("");
+    }
+    populateRewardSelect();
+
+    /* ---------------- TICKETS & CHEERS LOGIC ---------------- */
+    function calculateEarnedYellowTickets(points) {
+      const pts = Math.max(0, Number(points) || 0);
+      const base = Math.floor(pts / 100);
+      const bonus = pts >= 1000 ? 3 : (pts >= 500 ? 1 : 0);
+      return base + bonus;
+    }
+
+    function getUsedYellowTickets(m) {
+      return Math.max(0, Number(m.spentTickets) || 0);
+    }
+
+    function getAvailableYellowTickets(m) {
+      return Math.max(0, calculateEarnedYellowTickets(m.points) - getUsedYellowTickets(m));
+    }
+
+    // 60 cheers given = 1 Diamond ticket, capped at 2 Diamond tickets per week per username
+    function calculateEarnedDiamondTickets(cheersGiven) {
+      const cheers = Math.max(0, Number(cheersGiven) || 0);
+      return Math.min(2, Math.floor(cheers / 60));
+    }
+
+    function getUsedDiamondTickets(m) {
+      return Math.max(0, Number(m.spentDiamonds) || 0);
+    }
+
+    function getAvailableDiamondTickets(m) {
+      return Math.max(0, calculateEarnedDiamondTickets(m.cheersGiven) - getUsedDiamondTickets(m));
+    }
+
+    function getWeeklyDiamondCapRemaining(m) {
+      return Math.max(0, 2 - calculateEarnedDiamondTickets(m.cheersGiven));
+    }
+
+    async function loadFromCloud() {
+      if (!isConfigured) {
+        updateSyncBadge("Local Preview (Add JSONBin keys)", false);
+        const saved = JSON.parse(localStorage.getItem("carnival_local") || "null");
+        members = saved?.members || [...DEFAULT_MEMBERS];
+        rewardClaims = saved?.rewardClaims || [];
+        feedbackRatings = { ...DEFAULT_RATINGS, ...(saved?.feedbackRatings || {}) };
+        renderAll();
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+          headers: { "X-Master-Key": JSONBIN_API_KEY }
+        });
+        const data = await res.json();
+        if (data.record && Array.isArray(data.record.members) && data.record.members.length > 0) {
+          members = data.record.members;
+          rewardClaims = Array.isArray(data.record.rewardClaims) ? data.record.rewardClaims : [];
+          feedbackRatings = { ...DEFAULT_RATINGS, ...(data.record.feedbackRatings || {}) };
+        } else if (members.length === 0) {
+          members = [...DEFAULT_MEMBERS];
+          rewardClaims = [];
+          feedbackRatings = { ...DEFAULT_RATINGS };
+          await saveToCloud();
+        }
+        updateSyncBadge("Live Cloud Connected", true);
+        renderAll();
+      } catch (err) {
+        updateSyncBadge("Sync Retrying...", false);
+      }
+    }
+
+    async function saveToCloud() {
+      localStorage.setItem("carnival_local", JSON.stringify({ members, rewardClaims, feedbackRatings }));
+      if (!isConfigured) return;
+
+      try {
+        await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": JSONBIN_API_KEY
+          },
+          body: JSON.stringify({ members, rewardClaims, feedbackRatings })
+        });
+        updateSyncBadge("Live Cloud Connected", true);
+      } catch (err) {
+        showToast("Cloud save failed — check API key.");
+      }
+    }
+
+    function updateSyncBadge(label, ok) {
+      document.getElementById("sync-text").textContent = label;
+      document.getElementById("sync-dot").className = ok
+        ? "w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+        : "w-2 h-2 rounded-full bg-amber-400";
+    }
+
+    /* ---------------- 5-STAR CARNIVAL FEEDBACK ---------------- */
+    function getMyStarVote() {
+      return Number(localStorage.getItem("carnival_my_star_vote") || 0);
+    }
+
+    function highlightStars(count) {
+      document.querySelectorAll("#star-buttons .star-btn").forEach(btn => {
+        const star = Number(btn.dataset.star);
+        btn.classList.toggle("text-gold-400", star <= count);
+        btn.classList.toggle("text-slate-600", star > count);
+      });
+    }
+
+    function previewStars(count) {
+      highlightStars(count);
+    }
+
+    function resetStarPreview() {
+      highlightStars(getMyStarVote());
+    }
+
+    async function submitStarRating(stars) {
+      const prevVote = getMyStarVote();
+      if (prevVote >= 1 && prevVote <= 5 && feedbackRatings[String(prevVote)] > 0) {
+        feedbackRatings[String(prevVote)] -= 1;
+      }
+      feedbackRatings[String(stars)] = (Number(feedbackRatings[String(stars)]) || 0) + 1;
+      localStorage.setItem("carnival_my_star_vote", String(stars));
+      renderFeedbackPoll();
+      await saveToCloud();
+      showToast(`Thanks for voting ${stars} ★!`);
+    }
+
+    async function resetFeedbackVotes() {
+      feedbackRatings = { ...DEFAULT_RATINGS };
+      localStorage.removeItem("carnival_my_star_vote");
+      renderFeedbackPoll();
+      await saveToCloud();
+      showToast("Reset all star feedback votes!");
+    }
+
+    function renderFeedbackPoll() {
+      const myVote = getMyStarVote();
+      highlightStars(myVote);
+
+      const statusEl = document.getElementById("user-vote-status");
+      if (statusEl) {
+        statusEl.textContent = myVote
+          ? `You voted ${myVote} ★ (click another star anytime to change your vote)`
+          : "Tap a star (1–5) to vote";
+      }
+
+      const counts = [5, 4, 3, 2, 1].map(s => ({
+        star: s,
+        count: Math.max(0, Number(feedbackRatings[String(s)]) || 0)
+      }));
+      const totalVotes = counts.reduce((sum, item) => sum + item.count, 0);
+      const weightedSum = counts.reduce((sum, item) => sum + item.star * item.count, 0);
+      const avg = totalVotes > 0 ? (weightedSum / totalVotes).toFixed(1) : "0.0";
+
+      const avgEl = document.getElementById("rating-average");
+      const totalEl = document.getElementById("rating-total-votes");
+      const barsEl = document.getElementById("rating-breakdown-bars");
+      if (avgEl) avgEl.textContent = avg;
+      if (totalEl) totalEl.textContent = `${totalVotes} ${totalVotes === 1 ? "person" : "people"} voted`;
+
+      if (barsEl) {
+        barsEl.innerHTML = counts.map(({ star, count }) => {
+          const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+          return `
+            <div class="flex items-center gap-3">
+              <span class="w-10 font-bold text-gold-300 shrink-0">${star} ★</span>
+              <div class="flex-1 h-2.5 rounded-full bg-pine-900 overflow-hidden border border-gold-500/15">
+                <div class="h-full rounded-full bg-gradient-to-r from-gold-500 to-amber-400 transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+              <span class="w-24 text-right text-slate-300 font-semibold shrink-0">${count} ${count === 1 ? "vote" : "votes"} (${pct}%)</span>
+            </div>`;
+        }).join("");
+      }
+    }
+
+    function requestAdminAccess() {
+      if (isAdminUnlocked) return switchView("admin");
+      document.getElementById("pin-error").classList.add("hidden");
+      document.getElementById("admin-pin-input").value = "";
+      document.getElementById("pin-modal").classList.remove("hidden");
+    }
+
+    function closePinModal() {
+      document.getElementById("pin-modal").classList.add("hidden");
+    }
+
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      if (document.getElementById("admin-pin-input").value.trim() === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        document.getElementById("admin-lock-icon").textContent = "🔓";
+        closePinModal();
+        switchView("admin");
+        showToast("Admin unlocked!");
+      } else {
+        document.getElementById("pin-error").classList.remove("hidden");
+      }
+    }
+
+    function lockAdminPanel() {
+      isAdminUnlocked = false;
+      document.getElementById("admin-lock-icon").textContent = "🔒";
+      switchView("audience");
+    }
+
+    function switchView(view) {
+      const isAud = view === "audience";
+      document.getElementById("audience-view").classList.toggle("hidden", !isAud);
+      document.getElementById("admin-view").classList.toggle("hidden", isAud);
+      renderAll();
+    }
+
+    function syncBuyerInputFromSelect() {
+      const sel = document.getElementById("claim-member-select");
+      if (sel && sel.value) {
+        document.getElementById("claim-buyer-input").value = sel.value;
+      }
+    }
+
+    function renderRewardsShop() {
+      const grid = document.getElementById("rewards-shop-grid");
+      if (!grid) return;
+
+      grid.innerHTML = REWARDS.map(r => {
+        const claimsForReward = rewardClaims.filter(c => c.rewardId === r.id);
+        const grouped = {};
+        claimsForReward.forEach(c => {
+          grouped[c.buyer] = (grouped[c.buyer] || 0) + 1;
+        });
+
+        const buyerChips = Object.entries(grouped).map(([buyer, count]) =>
+          `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 border border-emerald-400/35 text-emerald-200">${buyer}${count > 1 ? ` ×${count}` : ""}</span>`
+        ).join(" ");
+
+        return `
+          <div class="bg-pine-950/75 border border-gold-500/20 rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <strong class="text-white block">${r.name}</strong>
+                <span class="text-xs text-slate-400">${r.desc}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="carnival-ticket text-xs">🎟️ ${r.yellowCost}</span>
+                <span class="text-xs font-bold text-slate-400">/</span>
+                <span class="diamond-ticket text-xs">💎 ${r.diamondCost}</span>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-gold-500/10 text-xs">
+              <span class="text-gold-300 font-semibold block mb-1">Bought / Claimed by:</span>
+              ${buyerChips ? `<div class="flex flex-wrap gap-1.5">${buyerChips}</div>` : `<span class="text-slate-500 italic">No claims yet</span>`}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderAdminClaims() {
+      const memberSel = document.getElementById("claim-member-select");
+      if (memberSel) {
+        const current = memberSel.value;
+        memberSel.innerHTML = `<option value="">-- Pick Member --</option>` +
+          members.map(m => `<option value="${m.username}">${m.username} (🎟️ ${getAvailableYellowTickets(m)} / 💎 ${getAvailableDiamondTickets(m)})</option>`).join("");
+        if (current) memberSel.value = current;
+      }
+
+      const list = document.getElementById("admin-claims-list");
+      if (!list) return;
+
+      if (rewardClaims.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400 italic">No reward purchases recorded yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = rewardClaims.map(c => {
+        const badge = c.currency === "diamond" ? `💎 ${c.cost}` : `🎟️ ${c.cost}`;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-pine-950/80 border border-gold-500/20 rounded-xl px-3.5 py-2 text-xs">
+            <div>
+              <strong class="text-gold-300">${c.buyer}</strong>
+              <span class="text-slate-300"> bought </span>
+              <strong class="text-white">${c.rewardName}</strong>
+              <span class="text-amber-300"> (${badge})</span>
+            </div>
+            <button onclick="removeClaim('${c.id}')" class="px-2 py-1 rounded bg-rose-950 text-rose-300 font-bold">Undo</button>
+          </div>`;
+      }).join("");
+    }
+
+    async function recordRewardPurchase(e) {
+      e.preventDefault();
+      const rewardId = document.getElementById("claim-reward-select").value;
+      const currency = document.getElementById("claim-currency-select").value;
+      const reward = REWARDS.find(r => r.id === rewardId);
+      if (!reward) return;
+
+      const cost = currency === "diamond" ? reward.diamondCost : reward.yellowCost;
+      let buyer = document.getElementById("claim-buyer-input").value.trim();
+      if (!buyer) return;
+      if (!buyer.startsWith("@")) buyer = "@" + buyer;
+
+      const matchedMember = members.find(m => m.username.toLowerCase() === buyer.toLowerCase());
+      if (matchedMember) {
+        if (currency === "diamond") {
+          if (getAvailableDiamondTickets(matchedMember) < cost) {
+            return showToast(`${matchedMember.username} only has ${getAvailableDiamondTickets(matchedMember)} 💎 (needs ${cost}).`);
+          }
+          matchedMember.spentDiamonds = getUsedDiamondTickets(matchedMember) + cost;
+        } else {
+          if (getAvailableYellowTickets(matchedMember) < cost) {
+            return showToast(`${matchedMember.username} only has ${getAvailableYellowTickets(matchedMember)} 🎟️ (needs ${cost}).`);
+          }
+          matchedMember.spentTickets = getUsedYellowTickets(matchedMember) + cost;
+        }
+      }
+
+      rewardClaims.unshift({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        rewardId: reward.id,
+        rewardName: reward.name,
+        currency,
+        cost,
+        buyer
+      });
+
+      document.getElementById("claim-buyer-input").value = "";
+      if (document.getElementById("claim-member-select")) {
+        document.getElementById("claim-member-select").value = "";
+      }
+
+      renderAll();
+      await saveToCloud();
+      showToast(`${buyer} claimed ${reward.name}!`);
+    }
+
+    async function removeClaim(claimId) {
+      const idx = rewardClaims.findIndex(c => c.id === claimId);
+      if (idx === -1) return;
+      const claim = rewardClaims[idx];
+      const matchedMember = members.find(m => m.username.toLowerCase() === claim.buyer.toLowerCase());
+      if (matchedMember) {
+        if (claim.currency === "diamond") {
+          matchedMember.spentDiamonds = Math.max(0, getUsedDiamondTickets(matchedMember) - (Number(claim.cost) || 0));
+        } else {
+          matchedMember.spentTickets = Math.max(0, getUsedYellowTickets(matchedMember) - (Number(claim.cost) || 0));
+        }
+      }
+      rewardClaims.splice(idx, 1);
+      renderAll();
+      await saveToCloud();
+      showToast(`Removed claim for ${claim.buyer}`);
+    }
+
+    function renderAll() {
+      // Preserve focused point input if admin is typing
+      const activeId = document.activeElement?.dataset?.pointInputId;
+      const activeVal = document.activeElement?.value;
+
+      const sorted = [...members].sort((a, b) => Number(b.points || 0) - Number(a.points || 0));
+
+      document.getElementById("stat-players").textContent = members.length;
+      document.getElementById("stat-total-points").textContent = members.reduce((s, m) => s + Number(m.points || 0), 0).toLocaleString();
+      document.getElementById("stat-total-tickets").textContent = members.reduce((s, m) => s + getAvailableYellowTickets(m), 0).toLocaleString();
+      document.getElementById("stat-total-diamonds").textContent = members.reduce((s, m) => s + getAvailableDiamondTickets(m), 0).toLocaleString();
+
+      const totalUsedYellow = members.reduce((s, m) => s + getUsedYellowTickets(m), 0);
+      const totalUsedDiamond = members.reduce((s, m) => s + getUsedDiamondTickets(m), 0);
+      document.getElementById("stat-used-tickets").textContent = `${totalUsedYellow} 🎟️ / ${totalUsedDiamond} 💎`;
+
+      const search = (document.getElementById("audience-search")?.value || "").toLowerCase();
+      const audBody = document.getElementById("audience-leaderboard-body");
+      audBody.innerHTML = sorted
+        .filter(m => m.username.toLowerCase().includes(search))
+        .map(m => {
+          const rank = sorted.findIndex(x => x.id === m.id) + 1;
+          const badge = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
+          const cheers = Number(m.cheersGiven || 0);
+          return `
+            <tr class="hover:bg-pine-800/40">
+              <td class="py-3.5 px-4 font-bold">${badge}</td>
+              <td class="py-3.5 px-4">
+                <div class="flex items-center gap-2.5">
+                  ${renderAvatarHtml(m, "w-9 h-9")}
+                  <span class="font-bold text-white">${m.username}</span>
+                </div>
+              </td>
+              <td class="py-3.5 px-4 text-gold-300 text-xs">${m.piece}</td>
+              <td class="py-3.5 px-4 text-center text-xs text-slate-300 font-semibold">👏 ${cheers}</td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-white">${Number(m.points || 0)} pts</td>
+              <td class="py-3.5 px-4 text-right">
+                <div class="inline-flex items-center justify-end gap-1.5 flex-wrap">
+                  <span class="carnival-ticket text-xs">🎟️ ${getAvailableYellowTickets(m)}</span>
+                  <span class="diamond-ticket text-xs">💎 ${getAvailableDiamondTickets(m)}</span>
+                </div>
+              </td>
+            </tr>`;
+        }).join("");
+
+      const admBody = document.getElementById("admin-leaderboard-body");
+      admBody.innerHTML = sorted.map((m, idx) => {
+        const cheers = Number(m.cheersGiven || 0);
+        const capLeft = getWeeklyDiamondCapRemaining(m);
+        return `
+          <tr class="hover:bg-pine-800/35">
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xs font-extrabold text-gold-400 w-5">#${idx + 1}</span>
+                ${renderAvatarHtml(m, "w-9 h-9")}
+                <div>
+                  <strong class="text-white block">${m.username}</strong>
+                  <span class="text-xs text-gold-400">${m.piece}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-1.5">
+                  <input type="number" min="0" step="1" value="${Number(m.points || 0)}" data-point-input-id="${m.id}"
+                    onkeydown="if(event.key==='Enter'){setExactPoints(${m.id}, this.value)}"
+                    class="w-24 px-2.5 py-1 rounded-lg bg-pine-950 border border-gold-500/40 text-white text-xs font-extrabold" />
+                  <button onclick="setExactPointsFromRow(${m.id}, this)" class="px-2.5 py-1 rounded-lg bg-gold-500 text-pine-950 text-xs font-extrabold">Set</button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="adjustPoints(${m.id}, -50)" class="px-2 py-0.5 rounded bg-rose-950 text-rose-200 text-xs font-bold">-50</button>
+                  <button onclick="adjustPoints(${m.id}, 50)" class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-200 text-xs font-bold">+50</button>
+                  <button onclick="adjustPoints(${m.id}, 100)" class="px-2 py-0.5 rounded bg-gold-600/30 text-gold-200 text-xs font-bold">+100</button>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="space-y-1">
+                <div class="text-xs text-white font-bold">👏 ${cheers} cheers</div>
+                <div class="text-[11px] text-sky-300">60 = 1 💎 • ${capLeft}/2 💎 cap left/wk</div>
+                <div class="flex items-center gap-1">
+                  <button onclick="adjustCheers(${m.id}, -10)" class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 text-xs font-bold">-10</button>
+                  <button onclick="adjustCheers(${m.id}, 10)" class="px-2 py-0.5 rounded bg-sky-900/70 text-sky-200 text-xs font-bold">+10</button>
+                  <button onclick="adjustCheers(${m.id}, 60)" class="px-2 py-0.5 rounded bg-sky-600/30 text-sky-200 text-xs font-bold">+60 (1 💎)</button>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="carnival-ticket text-xs">🎟️ ${getAvailableYellowTickets(m)}</span>
+                  <button onclick="redeemYellowTicket(${m.id})" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 text-[11px] font-bold">-1 🎟️</button>
+                  <button onclick="refundYellowTicket(${m.id})" class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 text-[11px] font-bold">+1 🎟️</button>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="diamond-ticket text-xs">💎 ${getAvailableDiamondTickets(m)}</span>
+                  <button onclick="redeemDiamondTicket(${m.id})" class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 text-[11px] font-bold">-1 💎</button>
+                  <button onclick="refundDiamondTicket(${m.id})" class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-200 text-[11px] font-bold">+1 💎</button>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-right">
+              <button onclick="removeMember(${m.id})" class="px-2.5 py-1 rounded bg-rose-950 text-rose-300 text-xs font-bold">✕</button>
+            </td>
+          </tr>`;
+      }).join("");
+
+      if (activeId) {
+        const restored = document.querySelector(`input[data-point-input-id="${activeId}"]`);
+        if (restored) {
+          restored.focus();
+          if (activeVal !== undefined) restored.value = activeVal;
+        }
+      }
+
+      renderRewardsShop();
+      renderAdminClaims();
+      renderFeedbackPoll();
+    }
+
+    async function addMember(e) {
+      e.preventDefault();
+      let u = document.getElementById("new-username").value.trim();
+      if (!u.startsWith("@")) u = "@" + u;
+      const pfp = document.getElementById("new-pfp").value.trim();
+      const rawPiece = document.getElementById("new-piece").value;
+      const cleanPiece = rawPiece.replace(/\s*\(.*\)$/, "");
+      members.push({
+        id: Date.now(),
+        username: u,
+        pfp,
+        piece: cleanPiece,
+        points: Math.max(0, parseInt(document.getElementById("new-points").value, 10) || 0),
+        cheersGiven: Math.max(0, parseInt(document.getElementById("new-cheers").value, 10) || 0),
+        spentTickets: 0,
+        spentDiamonds: 0
+      });
+      document.getElementById("new-username").value = "";
+      document.getElementById("new-pfp").value = "";
+      renderAll();
+      await saveToCloud();
+      showToast(`Added ${u}!`);
+    }
+
+    async function setExactPoints(id, rawValue) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      const nextPts = Math.max(0, parseInt(rawValue, 10) || 0);
+      m.points = nextPts;
+      renderAll();
+      await saveToCloud();
+      showToast(`${m.username} set to ${m.points} pts — ranks updated!`);
+    }
+
+    async function setExactPointsFromRow(id, btnEl) {
+      const row = btnEl.closest("tr");
+      const input = row?.querySelector(`input[data-point-input-id="${id}"]`);
+      if (!input) return;
+      await setExactPoints(id, input.value);
+    }
+
+    async function adjustPoints(id, delta) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      m.points = Math.max(0, Number(m.points || 0) + delta);
+      renderAll();
+      await saveToCloud();
+      showToast(`${m.username}: ${m.points} pts`);
+    }
+
+    async function adjustCheers(id, delta) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      m.cheersGiven = Math.max(0, Number(m.cheersGiven || 0) + delta);
+      renderAll();
+      await saveToCloud();
+      showToast(`${m.username}: ${m.cheersGiven} cheers`);
+    }
+
+    async function resetWeeklyDiamondCaps() {
+      members.forEach(m => {
+        m.cheersGiven = 0;
+        m.spentDiamonds = 0;
+      });
+      renderAll();
+      await saveToCloud();
+      showToast("Reset weekly cheers & diamond limits for all members!");
+    }
+
+    async function redeemYellowTicket(id) {
+      const m = members.find(x => x.id === id);
+      if (!m || getAvailableYellowTickets(m) <= 0) return showToast("No yellow tickets left!");
+      m.spentTickets = getUsedYellowTickets(m) + 1;
+      renderAll();
+      await saveToCloud();
+      showToast(`Spent 1 🎟️ for ${m.username}`);
+    }
+
+    async function refundYellowTicket(id) {
+      const m = members.find(x => x.id === id);
+      if (!m || getUsedYellowTickets(m) <= 0) return showToast("No spent yellow tickets to refund!");
+      m.spentTickets = Math.max(0, getUsedYellowTickets(m) - 1);
+      renderAll();
+      await saveToCloud();
+      showToast(`Refunded 1 🎟️ to ${m.username}`);
+    }
+
+    async function redeemDiamondTicket(id) {
+      const m = members.find(x => x.id === id);
+      if (!m || getAvailableDiamondTickets(m) <= 0) return showToast("No diamond tickets left!");
+      m.spentDiamonds = getUsedDiamondTickets(m) + 1;
+      renderAll();
+      await saveToCloud();
+      showToast(`Spent 1 💎 for ${m.username}`);
+    }
+
+    async function refundDiamondTicket(id) {
+      const m = members.find(x => x.id === id);
+      if (!m || getUsedDiamondTickets(m) <= 0) return showToast("No spent diamond tickets to refund!");
+      m.spentDiamonds = Math.max(0, getUsedDiamondTickets(m) - 1);
+      renderAll();
+      await saveToCloud();
+      showToast(`Refunded 1 💎 to ${m.username}`);
+    }
+
+    async function removeMember(id) {
+      members = members.filter(x => x.id !== id);
+      renderAll();
+      await saveToCloud();
+    }
+
+    function copyForumSummary() {
+      const sorted = [...members].sort((a, b) => Number(b.points || 0) - Number(a.points || 0));
+      const claimsText = rewardClaims.length
+        ? "\n\n🎁 REWARD CLAIMS:\n" + rewardClaims.map(c => `• ${c.buyer} — ${c.rewardName} (${c.currency === "diamond" ? `💎 ${c.cost}` : `🎟️ ${c.cost}`})`).join("\n")
+        : "";
+      const text = "🎄 WINTER WONDERLAND CHESS CARNIVAL (Dec 1 – Jan 10) 🎄\n" +
+        sorted.map((m, i) => `#${i + 1} ${m.username} (${m.piece}) — ${Number(m.points || 0)} pts | 🎟️ ${getAvailableYellowTickets(m)} Left | 💎 ${getAvailableDiamondTickets(m)} Left (👏 ${Number(m.cheersGiven || 0)} cheers)`).join("\n") +
+        claimsText;
+      navigator.clipboard.writeText(text);
+      showToast("Copied standings + claims!");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = "🎄 " + msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    loadFromCloud();
+    setInterval(() => { if (!isAdminUnlocked) loadFromCloud(); }, 10000);
+  </script>
+</body>
+</html>
